@@ -11,7 +11,8 @@ import {
     type ListRenderItem,
 } from 'react-native';
 
-import type { Device } from 'react-native-ble-plx';
+// import type { Device } from 'react-native-ble-plx';
+import type { BluetoothDevice } from 'react-native-bluetooth-classic';
 
 import {
     startScan,
@@ -19,11 +20,11 @@ import {
 } from '../services/bluetoothService';
 
 export default function BluetoothScreen() {
-    const [devices, setDevices] = useState<Device[]>([]);
+    const [devices, setDevices] = useState<BluetoothDevice[]>([]);
     const [isScanning, setIsScanning] = useState<boolean>(false);
     const [error, setError] = useState<string>('');
 
-    const devicesRef = useRef<Map<string, Device>>(new Map());
+    const devicesRef = useRef<Map<string, BluetoothDevice>>(new Map());
     const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
@@ -77,7 +78,7 @@ export default function BluetoothScreen() {
 
         try {
             startScan(
-                (device: Device) => {
+                (device: BluetoothDevice) => {
                     devicesRef.current.set(device.id, device);
 
                     setDevices(
@@ -116,17 +117,17 @@ export default function BluetoothScreen() {
         setIsScanning(false);
     }
 
-    function handleDevicePress(device: Device): void {
-        console.log('Selected device:', device.id);
+    function handleDevicePress(device: BluetoothDevice): void {
+        console.log('Selected device:', device);
 
         // Next step: connect to the selected ECG machine.
     }
 
-    const renderDevice: ListRenderItem<Device> = ({ item }) => (
+    const renderDevice: ListRenderItem<BluetoothDevice> = ({ item }) => (
         <View style={styles.device}>
             <View style={styles.deviceInfo}>
                 <Text style={styles.deviceName}>
-                    {item.name || item.localName || 'Unknown device'}
+                    {item.name || 'Unknown device'}
                 </Text>
 
                 <Text style={styles.deviceId}>
@@ -185,7 +186,7 @@ export default function BluetoothScreen() {
                 Available devices ({devices.length})
             </Text>
 
-            <FlatList<Device>
+            <FlatList<BluetoothDevice>
                 data={devices}
                 keyExtractor={(item) => item.id}
                 renderItem={renderDevice}

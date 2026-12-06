@@ -3,7 +3,7 @@
     "name": "cliniQ",
     "slug": "cliniQ",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "cliniq",
     "userInterfaceStyle": "automatic",
@@ -31,6 +31,20 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "buildArchs": [
+              "arm64-v8a"
+            ],
+            "gradleProperties": {
+              "org.gradle.jvmargs": "-Xmx3072m -XX:MaxMetaspaceSize=1024m",
+              "org.gradle.workers.max": "2"
+            }
+          }
+        }
+      ],
       "expo-router",
       [
         "expo-splash-screen",
@@ -77,6 +91,10 @@
       "eas": {
         "projectId": "25cd11a4-5b93-4ad5-b17b-90aa93cd7588"
       }
+    },
+    "updates": {
+      "enabled": false,
+      "fallbackToCacheTimeout": 0
     }
   }
 }
